@@ -1,0 +1,14 @@
+{
+  "name": "Pixel Bedside",
+  "short_name": "Bedside",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#1a1f52",
+  "theme_color": "#1a1f52",
+  "icons": [
+    {"src": "icons/icon-152.png", "sizes": "152x152", "type": "image/png"},
+    {"src": "icons/icon-532.png", "sizes": "532x532", "type": "image/png"}
+  ]
+}

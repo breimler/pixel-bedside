@@ -1,0 +1,117 @@
+@font-face{font-family:'Pixelify Sans';src:url('fonts/PixelifySans.ttf') format('truetype');font-weight:400 700;font-display:block}
+html,body{margin:0;height:100%;overflow:hidden;background:#1a1f52}
+body{position:fixed;left:0;top:0;width:100%;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+/* --s is the size of one art pixel, set in js/main.js */
+#stage{position:absolute;width:calc(var(--s)*256);height:calc(var(--s)*192)}
+#scene{display:block;width:100%;height:100%;image-rendering:pixelated}
+
+/* Button and panel colors; night swaps them for dark amber with almost no blue. */
+body{--ink:#1a1f52;--paper:#fbf7ff;--key:#e9a7d9;--on:#ffc94d;--shadow:#8f76c0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body[data-view=night]{--ink:#b8701a;--paper:#140a02;--key:#241304;--on:#4a2808;--shadow:#050200;background:#050200}
+.px{box-sizing:border-box;margin:0;padding:0;border:var(--s) solid var(--ink);border-radius:0;background:var(--key);color:var(--ink);
+  box-shadow:var(--s) var(--s) 0 var(--shadow);font:600 calc(var(--s)*9)/1 'Pixelify Sans',monospace;-webkit-appearance:none;appearance:none;touch-action:manipulation}
+.px:active{transform:translate(var(--s),var(--s));box-shadow:none}
+.px:disabled{opacity:.35}
+.px[aria-pressed=true]{background:var(--on)}
+.px:focus-visible{outline:var(--s) solid var(--on)}
+#tools{position:absolute;right:calc(var(--s)*4);top:calc(var(--s)*3);display:flex}
+.tool{width:calc(var(--s)*14);height:calc(var(--s)*14);margin-left:calc(var(--s)*3)}
+.tool svg{display:block;width:calc(var(--s)*8);height:calc(var(--s)*8);margin:0 auto;fill:var(--ink)}
+.tool[aria-expanded=true]{background:var(--on)}
+body[data-view=night] #tools{opacity:.3}
+.panel{position:absolute;left:calc(var(--s)*28);top:calc(var(--s)*10);width:calc(var(--s)*200);box-sizing:border-box;padding:calc(var(--s)*7);
+  border:var(--s) solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:calc(var(--s)*2) calc(var(--s)*2) 0 var(--shadow);
+  font:500 calc(var(--s)*8)/1.2 'Pixelify Sans',monospace}
+.panel[hidden]{display:none}
+#choices{display:flex;justify-content:space-between}
+#choices .px{width:calc(var(--s)*35);height:calc(var(--s)*16);font-size:calc(var(--s)*8)}
+.panel p{margin:calc(var(--s)*4) 0 calc(var(--s)*3);white-space:nowrap}
+.row{display:flex;align-items:center;height:calc(var(--s)*17)}
+.row .name{width:calc(var(--s)*60);font-size:calc(var(--s)*9)}
+.row .px{width:calc(var(--s)*20);height:calc(var(--s)*14)}
+.row .time{width:calc(var(--s)*44);margin-left:calc(var(--s)*6);text-align:right}
+.row .half{width:calc(var(--s)*20);margin-left:calc(var(--s)*4)}
+.done{display:block;width:100%;height:calc(var(--s)*14);margin-top:calc(var(--s)*3);background:var(--on)}
+
+/* Buddy portraits, and the speech bubble next to the buddy */
+#buddies{display:flex;justify-content:space-between;margin-bottom:calc(var(--s)*4)}
+#buddies .px{width:calc(var(--s)*35);height:calc(var(--s)*31);font-size:calc(var(--s)*8);background:var(--card)}
+#buddies .px[aria-pressed=true]{background:var(--on)}
+#buddies canvas{display:block;width:calc(var(--s)*20);height:calc(var(--s)*18);margin:0 auto calc(var(--s)*1);image-rendering:pixelated}
+body{--card:#dfe2fb}
+body[data-view=night]{--card:#241304}
+#scene{touch-action:none}
+#bubble{position:absolute;left:calc(var(--s)*157);top:calc(var(--s)*125);height:calc(var(--s)*13);box-sizing:border-box;padding:0 calc(var(--s)*4);
+  border:var(--s) solid var(--ink);background:var(--paper);color:var(--ink);font:600 calc(var(--s)*8)/calc(var(--s)*10) 'Pixelify Sans',monospace;pointer-events:none}
+#bubble[hidden]{display:none}
+#bubble::after{content:'';position:absolute;left:calc(var(--s)*-3);bottom:calc(var(--s)*2);width:calc(var(--s)*3);height:calc(var(--s)*3);
+  background:var(--ink)}
+
+/* Timer, alarm and sound panels */
+.panel canvas{display:inline-block;vertical-align:top;image-rendering:pixelated}
+.panel b{font-weight:600;font-size:calc(var(--s)*10)}
+.line{display:flex;align-items:center;justify-content:space-between;margin-bottom:calc(var(--s)*6)}
+.line>.px{width:calc(var(--s)*40);height:calc(var(--s)*16)}
+.set{display:flex;align-items:center}
+.set .px{width:calc(var(--s)*26);height:calc(var(--s)*17);margin-left:calc(var(--s)*4);font-size:calc(var(--s)*8)}
+.set .time{width:calc(var(--s)*24);text-align:center}
+.wide{display:block;width:100%;height:calc(var(--s)*18);background:var(--on)}
+.wide+.done{margin-top:calc(var(--s)*4);background:var(--key)}
+#presets{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--s)*4);margin-bottom:calc(var(--s)*7)}
+#presets .px{height:calc(var(--s)*32);font-size:calc(var(--s)*9);background:var(--card)}
+#presets span{margin-left:calc(var(--s)*4);line-height:calc(var(--s)*28)}
+#presets canvas{margin-top:calc(var(--s)*4)}
+#custom .px{width:calc(var(--s)*25);height:calc(var(--s)*17)}
+#custom-less .px{margin-right:calc(var(--s)*4)}
+#custom-more .px{margin-left:calc(var(--s)*4)}
+#alarm-half{font-size:calc(var(--s)*10);line-height:calc(var(--s)*22)}
+#alarm-steps{display:grid;grid-template-columns:auto auto auto;align-items:center;gap:calc(var(--s)*3)}
+#alarm-steps .px{width:calc(var(--s)*20);height:calc(var(--s)*14)}
+#days{display:flex;justify-content:space-between;margin-bottom:calc(var(--s)*6)}
+#days .px{width:calc(var(--s)*23);height:calc(var(--s)*17);background:var(--card)}
+#days .px[aria-pressed=true]{background:var(--on)}
+#alarm-status{white-space:normal!important;min-height:calc(var(--s)*20)}
+
+/* Buttons that sit on the scene */
+#timerbar{position:absolute;left:calc(var(--s)*22);top:calc(var(--s)*16);width:calc(var(--s)*144);display:flex;justify-content:space-between}
+#timerbar .px{width:calc(var(--s)*45);height:calc(var(--s)*17)}
+#deskbar{position:absolute;right:calc(var(--s)*4);bottom:calc(var(--s)*3);display:flex}
+#rain-offer{margin-right:calc(var(--s)*5)!important}
+#deskbar .px{height:calc(var(--s)*17);padding:0 calc(var(--s)*6);background:var(--on)}
+#ring{position:absolute;left:calc(var(--s)*14);top:calc(var(--s)*95);width:calc(var(--s)*160);display:flex;justify-content:space-between}
+#ring .px{width:calc(var(--s)*77);height:calc(var(--s)*30);font-size:calc(var(--s)*15);background:var(--paper)}
+#ring #snooze{background:var(--on)}
+#tools[hidden],#timerbar[hidden],#greet[hidden],#deskbar .px[hidden],#ring[hidden]{display:none}
+
+/* The buddy's greeting */
+#greet{position:absolute;right:calc(var(--s)*76);bottom:calc(var(--s)*69);width:max-content;max-width:calc(var(--s)*118);margin:0;box-sizing:border-box;
+  padding:calc(var(--s)*4) calc(var(--s)*6);border:var(--s) solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);
+  box-shadow:var(--s) var(--s) 0 var(--shadow);font:600 calc(var(--s)*9)/1.25 'Pixelify Sans',monospace;text-align:left;-webkit-appearance:none;appearance:none}
+#greet::after{content:'';position:absolute;right:calc(var(--s)*38);bottom:calc(var(--s)*-4);width:calc(var(--s)*4);height:calc(var(--s)*4);background:var(--ink)}
+body.dim #greet,body.dim #t-weather{--card:#140a02;--ink:#b8701a;--paper:#140a02;--shadow:#050200}
+
+/* The weather sign on the desk, and the forecast */
+#t-weather{position:absolute;left:calc(var(--s)*186);top:calc(var(--s)*149);width:calc(var(--s)*66);height:calc(var(--s)*22);background:var(--card)}
+#t-weather[hidden]{display:none}
+#sign-label{display:block;font-size:calc(var(--s)*7);line-height:calc(var(--s)*8)}
+#sign-row{display:flex;justify-content:center;gap:calc(var(--s)*2)}
+#sign-icon{width:calc(var(--s)*13);height:calc(var(--s)*11);image-rendering:pixelated}
+#sign-numbers{image-rendering:pixelated}
+#w-days{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--s)*6);margin-bottom:calc(var(--s)*5)}
+.w-day{display:flex;flex-direction:column;align-items:center;gap:calc(var(--s)*4);padding:calc(var(--s)*6) 0;border:var(--s) solid var(--ink);background:var(--card)}
+.w-icon{width:calc(var(--s)*26);height:calc(var(--s)*22)}
+.w-word{font-size:calc(var(--s)*9)}
+.w-numbers{display:grid;grid-template-columns:auto auto;align-items:center;gap:calc(var(--s)*3) calc(var(--s)*6)}
+.w-icon[hidden],.w-numbers[hidden]{display:none!important}
+
+/* Choosing the city */
+#sign-numbers[hidden],#sign-setup[hidden]{display:none}
+#sign-setup{font-size:calc(var(--s)*8);line-height:calc(var(--s)*11)}
+#w-foot{margin:0}
+#w-foot .px{width:calc(var(--s)*58);height:calc(var(--s)*14);font-size:calc(var(--s)*8)}
+#place-name{box-sizing:border-box;width:calc(var(--s)*132);height:calc(var(--s)*17);margin:0;padding:0 calc(var(--s)*4);border:var(--s) solid var(--ink);border-radius:0;
+  background:var(--card);color:var(--ink);font:500 calc(var(--s)*9)/1 'Pixelify Sans',monospace;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text}
+#place-name:focus{outline:var(--s) solid var(--on)}
+#place-name::placeholder{color:var(--ink);opacity:.55}
+#place-list .px{display:block;width:100%;height:calc(var(--s)*15);margin-bottom:calc(var(--s)*3);padding:0 calc(var(--s)*4);font-size:calc(var(--s)*8);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--card)}
+#place-note{white-space:normal!important}

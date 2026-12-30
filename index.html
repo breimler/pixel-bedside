@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Pixel Bedside</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bedside">
+<meta name="theme-color" content="#1a1f52">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-152.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="256" height="192" role="img" aria-label="A desk by a window over the sea, with a lamp, a clock, a mug, a bookshelf and Pip the cat"></canvas>
+  <div id="bubble" aria-hidden="true" hidden></div>
+  <div id="tools">
+    <button id="t-timer" class="px tool" aria-label="Kitchen timer" aria-expanded="false"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h2v1H3zM1 2h6v1H1zM0 3h1v4H0zM7 3h1v4H7zM1 7h6v1H1zM4 3h1v3H4zM2 5h2v1H2z"/></svg></button>
+    <button id="t-alarm" class="px tool" aria-label="Alarm" aria-expanded="false"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h2v1H3zM2 1h4v1H2zM1 2h6v3H1zM0 5h8v1H0zM3 7h2v1H3z"/></svg></button>
+    <button id="t-sounds" class="px tool" aria-label="Sounds" aria-expanded="false"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h6v2H2zM2 2h1v4H2zM7 2h1v3H7zM0 5h3v3H0zM5 4h3v3H5z"/></svg></button>
+    <button id="t-views" class="px tool" aria-label="Views, buddy and times" aria-expanded="false"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h8v2H0zM0 3h8v2H0zM0 6h8v2H0z"/></svg></button>
+  </div>
+  <div id="timerbar" hidden>
+    <button id="timer-pause" class="px">Pause</button><button id="timer-more" class="px">+1 min</button><button id="timer-cancel" class="px">Cancel</button>
+  </div>
+  <button id="t-weather" class="px" aria-expanded="false" hidden><span id="sign-label"></span><span id="sign-row"><canvas id="sign-icon"></canvas><canvas id="sign-numbers"></canvas><span id="sign-setup" hidden>Set city</span></span></button>
+  <div id="deskbar"><button id="rain-offer" class="px" hidden>Rain?</button><button id="desk" class="px" hidden></button></div>
+  <button id="greet" aria-live="polite" hidden></button>
+
+  <section id="p-timer" class="panel" aria-label="Kitchen timer" hidden>
+    <div id="presets"></div>
+    <div id="custom" class="line"><span id="custom-less"></span><span class="time"><canvas id="custom-time"></canvas></span><span id="custom-more"></span></div>
+    <button id="custom-start" class="px wide">Start this time</button>
+    <button class="px done">Close</button>
+  </section>
+  <section id="p-alarm" class="panel" aria-label="Alarm" hidden>
+    <div class="line"><b>Alarm</b><button id="alarm-on" class="px"></button></div>
+    <div class="line" id="alarm-set">
+      <span><canvas id="alarm-time"></canvas> <span id="alarm-half"></span></span>
+      <span id="alarm-steps">
+        <span>Hour</span><button id="hour-less" class="px" aria-label="One hour earlier">-</button><button id="hour-more" class="px" aria-label="One hour later">+</button>
+        <span>Min</span><button id="min-less" class="px" aria-label="Five minutes earlier">-</button><button id="min-more" class="px" aria-label="Five minutes later">+</button>
+      </span>
+    </div>
+    <div id="days" role="group" aria-label="Days"></div>
+    <div class="line"><span>Sunrise min</span><span id="rises" class="set" role="group" aria-label="Sunrise minutes"></span></div>
+    <p id="alarm-status"></p>
+    <button id="goodnight" class="px wide">Goodnight</button>
+    <button class="px done">Done</button>
+  </section>
+  <section id="p-sounds" class="panel" aria-label="Sounds" hidden>
+    <div class="line"><b>Rain</b><button id="rain-on" class="px"></button></div>
+    <div class="line"><span>Volume</span><span class="set"><button id="rain-less" class="px" aria-label="Quieter">-</button><span class="time"><canvas id="rain-vol"></canvas></span><button id="rain-more" class="px" aria-label="Louder">+</button></span></div>
+    <div class="line"><span>Stop after min</span><span id="sleeps" class="set" role="group" aria-label="Stop rain after"></span></div>
+    <div class="line"><b>Petting sounds</b><button id="pets-on" class="px"></button></div>
+    <p>Petting is always silent at night.</p>
+    <button class="px done">Done</button>
+  </section>
+  <section id="p-views" class="panel" aria-label="Views, buddy and times" hidden>
+    <div id="choices"></div>
+    <p id="status"></p>
+    <div id="buddies" role="group" aria-label="Buddy"></div>
+    <div id="times" role="group" aria-label="Start times"></div>
+    <button class="px done">Done</button>
+  </section>
+  <section id="p-weather" class="panel" aria-label="Forecast" hidden>
+    <div id="w-forecast">
+    <div class="line"><b id="w-city"></b><span id="w-moon"></span></div>
+    <div id="w-days">
+      <div id="w-day0" class="w-day"><b>Today</b><canvas class="w-icon"></canvas><span class="w-word"></span>
+        <span class="w-numbers"><span>High</span><canvas class="w-high"></canvas><span>Low</span><canvas class="w-low"></canvas></span></div>
+      <div id="w-day1" class="w-day"><b>Tomorrow</b><canvas class="w-icon"></canvas><span class="w-word"></span>
+        <span class="w-numbers"><span>High</span><canvas class="w-high"></canvas><span>Low</span><canvas class="w-low"></canvas></span></div>
+    </div>
+    <div class="line" id="w-foot"><span>Data: Open-Meteo.com</span><button id="w-change" class="px">Change city</button></div>
+    </div>
+    <div id="w-place" hidden>
+      <div class="line"><b>City</b><span class="set" role="group" aria-label="Temperature units"><button id="units-f" class="px">°F</button><button id="units-c" class="px">°C</button></span></div>
+      <form id="place-form" class="line"><input id="place-name" type="text" maxlength="60" aria-label="City name" placeholder="City name" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"><button class="px">Search</button></form>
+      <div id="place-list"></div>
+      <p id="place-note" aria-live="polite"></p>
+    </div>
+    <button class="px done">Done</button>
+  </section>
+  <div id="ring" role="alertdialog" aria-label="Alarm" hidden>
+    <button id="snooze" class="px">Snooze</button><button id="alarm-stop" class="px">Stop</button>
+  </div>
+</div>
+<script src="js/art.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/views.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/alarm.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/seasons.js"></script>
+<script src="js/buddy.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/place.js"></script>
+<script src="js/greetings.js"></script>
+<script src="js/main.js"></script>
+<script src="js/offline.js"></script>
+</body>
+</html>

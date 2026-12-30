@@ -1,0 +1,20 @@
+{"books":[
+  {"title":"The Lighthouse Cat","pages":320,"color":"#9b7ad8","accent":"#ffc94d"},
+  {"title":"Tides and Teacups","pages":410,"color":"#d6409a","accent":"#fbf7ff"},
+  {"title":"A Small Map of Clouds","pages":240,"color":"#7fc4ff","accent":"#fbf7ff"},
+  {"title":"Moonlit Letters","pages":560,"color":"#334093","accent":"#ffc94d"},
+  {"title":"The Paper Garden","pages":350,"color":"#7dcf6a","accent":"#fbf7ff"},
+  {"title":"Biscuits at Dawn","pages":280,"color":"#eebf8f","accent":"#a8683f"},
+  {"title":"Harbor of Stars","pages":690,"color":"#5a68c3","accent":"#e9a7d9"},
+  {"title":"Slow Sunday","pages":190,"color":"#ffc94d","accent":"#d6409a"},
+  {"title":"The Quiet Orchard","pages":440,"color":"#e9a7d9","accent":"#9b7ad8"},
+  {"title":"Rain on the Roof","pages":370,"color":"#4a58b4","accent":"#7fc4ff"},
+  {"title":"Owls of the North Shore","pages":520,"color":"#a8683f","accent":"#ffc94d"},
+  {"title":"Seashell Atlas","pages":300,"color":"#f2a6cf","accent":"#fbf7ff"},
+  {"title":"The Last Ferry Home","pages":480,"color":"#7480d4","accent":"#ffc94d"},
+  {"title":"Clover and Fern","pages":260,"color":"#c8efa8","accent":"#334093"},
+  {"title":"Paper Boats","pages":390,"color":"#d6409a","accent":"#ffc94d"},
+  {"title":"The Night Baker","pages":610,"color":"#2a3682","accent":"#e9a7d9"},
+  {"title":"Honey and Salt","pages":330,"color":"#ffc94d","accent":"#a8683f"},
+  {"title":"A Field Guide to Naps","pages":450,"color":"#9b7ad8","accent":"#fbf7ff"}
+]}
