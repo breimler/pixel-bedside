@@ -6,8 +6,12 @@ const view=document.getElementById('scene').getContext('2d');
 // One art pixel is always a whole number of screen pixels.
 function fit(){
   const dpr=window.devicePixelRatio||1;
-  const n=Math.max(1,Math.floor(Math.min(innerWidth*dpr/256,innerHeight*dpr/192)+.001)),s=n/dpr;
+  let n=Math.max(1,Math.floor(Math.min(innerWidth*dpr/256,innerHeight*dpr/192)+.001));
+  // The iPad can keep a strip for its own clock. Then fill the width and lose up to 6 rows of desk, instead of shrinking a whole size.
+  if(256*(n+1)<=innerWidth*dpr+.5&&192-innerHeight*dpr/(n+1)<=6)n++;
+  const s=n/dpr;
   stage.style.setProperty('--s',s+'px');
+  stage.style.setProperty('--cut',Math.max(0,192*s-innerHeight)+'px');
   stage.style.left=Math.max(0,Math.round((innerWidth-256*s)/2*dpr)/dpr)+'px';
   stage.style.top=Math.max(0,Math.round((innerHeight-192*s)/2*dpr)/dpr)+'px';
 }

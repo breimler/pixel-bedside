@@ -1,6 +1,6 @@
 @font-face{font-family:'Pixelify Sans';src:url('fonts/PixelifySans.ttf') format('truetype');font-weight:400 700;font-display:block}
 html,body{margin:0;height:100%;overflow:hidden;background:#1a1f52}
-body{position:fixed;left:0;top:0;width:100%;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+body{position:fixed;left:0;top:0;width:100%;min-height:100vh;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
 /* --s is the size of one art pixel, set in js/main.js */
 #stage{position:absolute;width:calc(var(--s)*256);height:calc(var(--s)*192)}
 #scene{display:block;width:100%;height:100%;image-rendering:pixelated}
@@ -19,7 +19,7 @@ body[data-view=night]{--ink:#b8701a;--paper:#140a02;--key:#241304;--on:#4a2808;-
 .tool svg{display:block;width:calc(var(--s)*8);height:calc(var(--s)*8);margin:0 auto;fill:var(--ink)}
 .tool[aria-expanded=true]{background:var(--on)}
 body[data-view=night] #tools{opacity:.3}
-.panel{position:absolute;left:calc(var(--s)*28);top:calc(var(--s)*10);width:calc(var(--s)*200);box-sizing:border-box;padding:calc(var(--s)*7);
+.panel{position:absolute;left:calc(var(--s)*28);top:calc(var(--s)*10 - var(--cut,0px));width:calc(var(--s)*200);box-sizing:border-box;padding:calc(var(--s)*7);
   border:var(--s) solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:calc(var(--s)*2) calc(var(--s)*2) 0 var(--shadow);
   font:500 calc(var(--s)*8)/1.2 'Pixelify Sans',monospace}
 .panel[hidden]{display:none}
@@ -75,7 +75,7 @@ body[data-view=night]{--card:#241304}
 /* Buttons that sit on the scene */
 #timerbar{position:absolute;left:calc(var(--s)*22);top:calc(var(--s)*16);width:calc(var(--s)*144);display:flex;justify-content:space-between}
 #timerbar .px{width:calc(var(--s)*45);height:calc(var(--s)*17)}
-#deskbar{position:absolute;right:calc(var(--s)*4);bottom:calc(var(--s)*3);display:flex}
+#deskbar{position:absolute;right:calc(var(--s)*4);bottom:calc(var(--s)*3 + var(--cut,0px));display:flex}
 #rain-offer{margin-right:calc(var(--s)*5)!important}
 #deskbar .px{height:calc(var(--s)*17);padding:0 calc(var(--s)*6);background:var(--on)}
 #ring{position:absolute;left:calc(var(--s)*14);top:calc(var(--s)*95);width:calc(var(--s)*160);display:flex;justify-content:space-between}
