@@ -4,16 +4,23 @@ const bubble=document.getElementById('bubble');
 const view=document.getElementById('scene').getContext('2d');
 
 // One art pixel is always a whole number of screen pixels.
+// Opened from its icon, the iPad can report its height without the strip for its own clock, which leaves a bar at the bottom.
+function fullHeight(){
+  if(!navigator.standalone)return innerHeight;
+  const h=innerWidth>innerHeight?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height);
+  return h>innerHeight&&h-innerHeight<=40?h:innerHeight;
+}
 function fit(){
+  const high=fullHeight();document.documentElement.style.height=document.body.style.height=high+'px';
   const dpr=window.devicePixelRatio||1;
-  let n=Math.max(1,Math.floor(Math.min(innerWidth*dpr/256,innerHeight*dpr/192)+.001));
-  // The iPad can keep a strip for its own clock. Then fill the width and lose up to 6 rows of desk, instead of shrinking a whole size.
-  if(256*(n+1)<=innerWidth*dpr+.5&&192-innerHeight*dpr/(n+1)<=6)n++;
+  let n=Math.max(1,Math.floor(Math.min(innerWidth*dpr/256,high*dpr/192)+.001));
+  // If the screen is only a little too short, fill the width and lose up to 6 rows of desk, instead of shrinking a whole size.
+  if(256*(n+1)<=innerWidth*dpr+.5&&192-high*dpr/(n+1)<=6)n++;
   const s=n/dpr;
   stage.style.setProperty('--s',s+'px');
   stage.style.setProperty('--cut',Math.max(0,192*s-innerHeight)+'px');
   stage.style.left=Math.max(0,Math.round((innerWidth-256*s)/2*dpr)/dpr)+'px';
-  stage.style.top=Math.max(0,Math.round((innerHeight-192*s)/2*dpr)/dpr)+'px';
+  stage.style.top=Math.max(0,Math.round((high-192*s)/2*dpr)/dpr)+'px';
 }
 addEventListener('resize',fit);addEventListener('pageshow',()=>{for(const ms of [0,500,2000])setTimeout(fit,ms)}); // an iPad app can report its size late
 fit();

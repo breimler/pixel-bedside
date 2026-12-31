@@ -75,9 +75,10 @@ body[data-view=night]{--card:#241304}
 /* Buttons that sit on the scene */
 #timerbar{position:absolute;left:calc(var(--s)*22);top:calc(var(--s)*16);width:calc(var(--s)*144);display:flex;justify-content:space-between}
 #timerbar .px{width:calc(var(--s)*45);height:calc(var(--s)*17)}
-#deskbar{position:absolute;right:calc(var(--s)*4);bottom:calc(var(--s)*3 + var(--cut,0px));display:flex}
+/* --cut is the height at the bottom that may not show. The button gets shorter and moves up, staying clear of the weather sign. */
+#deskbar{position:absolute;right:calc(var(--s)*4);bottom:calc(var(--s)*3 + var(--cut,0px)*.6);display:flex}
 #rain-offer{margin-right:calc(var(--s)*5)!important}
-#deskbar .px{height:calc(var(--s)*17);padding:0 calc(var(--s)*6);background:var(--on)}
+#deskbar .px{height:calc(var(--s)*17 - var(--cut,0px)*.6);padding:0 calc(var(--s)*6);background:var(--on)}
 #ring{position:absolute;left:calc(var(--s)*14);top:calc(var(--s)*95);width:calc(var(--s)*160);display:flex;justify-content:space-between}
 #ring .px{width:calc(var(--s)*77);height:calc(var(--s)*30);font-size:calc(var(--s)*15);background:var(--paper)}
 #ring #snooze{background:var(--on)}
